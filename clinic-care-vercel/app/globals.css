@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #14B8A6;
+  --color-primary-emerald: #10B981;
+  --color-secondary: #0EA5E9;
+  --color-accent: #22C55E;
+  
+  --color-medical-bg: #F8FAFC;
+  --color-medical-surface: rgba(255, 255, 255, 0.75);
+  --color-medical-border: rgba(226, 232, 240, 0.5);
+  
+  --color-text-main: #0F172A;
+  --color-text-sub: #475569;
+  --color-text-muted: #94A3B8;
+  
+  --color-danger: #EF4444;
+  --color-warning: #F59E0B;
+  --color-success: #10B981;
+
+  --radius-card: 20px;
+  --radius-btn: 14px;
+
+  --shadow-card: 0 4px 30px -4px rgba(148, 163, 184, 0.05), 0 2px 8px -2px rgba(148, 163, 184, 0.02);
+  --shadow-hover: 0 16px 36px -6px rgba(148, 163, 184, 0.08), 0 6px 14px -3px rgba(148, 163, 184, 0.04);
+  --shadow-modal: 0 30px 60px -10px rgba(15, 23, 42, 0.12), 0 10px 20px -5px rgba(15, 23, 42, 0.04);
+  
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Layered soft background medical gradients (White + Mint + Cyan) */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  background: radial-gradient(circle at 5% 10%, #ECFDF5 0%, transparent 40%),
+              radial-gradient(circle at 95% 85%, #ECFEFF 0%, transparent 40%),
+              linear-gradient(to bottom right, #F8FAFC, #FFFFFF);
+  pointer-events: none;
+}
+
+/* Digital clinical grid pattern */
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -19;
+  background-image: 
+    linear-gradient(to right, rgba(20, 184, 166, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 184, 166, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 10%, #000 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 10%, #000 60%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Slow floating medical particle orbits */
+@keyframes particleFloat1 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.15; }
+  50% { transform: translate(50px, -40px) scale(1.15) rotate(180deg); opacity: 0.35; }
+  100% { transform: translate(0, 0) scale(1) rotate(360deg); opacity: 0.15; }
+}
+
+@keyframes particleFloat2 {
+  0% { transform: translate(0, 0) scale(1.1) rotate(360deg); opacity: 0.2; }
+  50% { transform: translate(-40px, 60px) scale(0.9) rotate(180deg); opacity: 0.4; }
+  100% { transform: translate(0, 0) scale(1.1) rotate(0deg); opacity: 0.2; }
+}
+
+.animate-particle-1 {
+  animation: particleFloat1 25s ease-in-out infinite;
+}
+
+.animate-particle-2 {
+  animation: particleFloat2 30s ease-in-out infinite;
+}
+
+/* Glassmorphism utility classes */
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 12px -2px rgba(148, 163, 184, 0.05), 0 2px 6px -2px rgba(148, 163, 184, 0.02);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 10px -2px rgba(148, 163, 184, 0.03), 0 1px 4px -1px rgba(148, 163, 184, 0.01);
+  transition: all 0.25s ease-out;
+}
+
+.glass-card-hover:hover {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 6px 18px -4px rgba(148, 163, 184, 0.06), 0 3px 8px -2px rgba(148, 163, 184, 0.02);
+  transform: translateY(-1px);
+  border-color: rgba(20, 184, 166, 0.2);
+}
+
+.glass-topbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Ambient Heartbeat indicator */
+@keyframes heartbeat {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Wave draw rules */
+@keyframes pathDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-path-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: pathDraw 3.5s linear infinite;
+}
